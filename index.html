@@ -90,20 +90,20 @@
       z-index: 3;
     }
 
-    /* True 3D Perspective Stage for Santa */
+    /* True 3D Perspective Stage for Santa (kept cleanly in upper sky!) */
     .santa-stage-3d {
       position: fixed;
       inset: 0;
       perspective: 950px;
       pointer-events: none;
-      z-index: 12;
+      z-index: 6;
       overflow: hidden;
     }
 
-    /* Smooth Cinematic 3D Glide (No jarring 2D flip) */
+    /* Smooth Cinematic 3D Glide strictly across the upper sky above text */
     .santa-track {
       position: absolute;
-      top: 46%;
+      top: 14%;
       left: 50%;
       margin-left: -180px;
       margin-top: -48px;
@@ -121,31 +121,31 @@
     @keyframes santaFlight3D {
       0% {
         opacity: 0;
-        transform: translate3d(-48vw, -24vh, -600px) rotateY(22deg) rotateZ(-8deg) scale(0.45);
+        transform: translate3d(-52vw, -4vh, -560px) rotateY(22deg) rotateZ(-6deg) scale(0.42);
       }
-      14% {
-        opacity: 0.92;
-        transform: translate3d(-24vw, -16vh, -280px) rotateY(16deg) rotateZ(-6deg) scale(0.68);
+      16% {
+        opacity: 0.95;
+        transform: translate3d(-26vw, 2vh, -240px) rotateY(15deg) rotateZ(-4deg) scale(0.68);
       }
-      35% {
+      38% {
         opacity: 1;
-        transform: translate3d(-2vw, -4vh, 40px) rotateY(6deg) rotateZ(-2deg) scale(1.02);
+        transform: translate3d(-4vw, 6vh, 40px) rotateY(6deg) rotateZ(-2deg) scale(0.95);
       }
-      56% {
+      58% {
         opacity: 1;
-        transform: translate3d(12vw, -12vh, 140px) rotateY(-8deg) rotateZ(4deg) scale(1.12);
+        transform: translate3d(14vw, -2vh, 110px) rotateY(-8deg) rotateZ(3deg) scale(1.04);
       }
       76% {
         opacity: 1;
-        transform: translate3d(2vw, 2vh, 180px) rotateY(-4deg) rotateZ(-2deg) scale(1.16);
+        transform: translate3d(4vw, 4vh, 140px) rotateY(-4deg) rotateZ(-2deg) scale(1.06);
       }
       90% {
         opacity: 0.85;
-        transform: translate3d(38vw, -22vh, -240px) rotateY(-18deg) rotateZ(-10deg) scale(0.62);
+        transform: translate3d(38vw, -4vh, -240px) rotateY(-18deg) rotateZ(-8deg) scale(0.6);
       }
       100% {
         opacity: 0;
-        transform: translate3d(58vw, -32vh, -650px) rotateY(-24deg) rotateZ(-14deg) scale(0.32);
+        transform: translate3d(58vw, -10vh, -620px) rotateY(-24deg) rotateZ(-12deg) scale(0.3);
       }
     }
 
@@ -251,7 +251,7 @@
     .fairy-dot { animation: twinkleDot 2.1s ease-in-out infinite alternate; }
     @keyframes twinkleDot { 0% { opacity: 0.35; } 100% { opacity: 1; } }
 
-    /* Main Stage */
+    /* Main Stage (pushed slightly down so upper sky is reserved for Santa) */
     .stage {
       position: relative;
       z-index: 10;
@@ -260,7 +260,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 60px 20px 120px;
+      padding: 180px 20px 100px;
       text-align: center;
     }
 
@@ -269,7 +269,7 @@
       font-weight: 700;
       color: #fef08a;
       text-shadow: 0 2px 26px rgba(251, 191, 36, 0.6), 0 1px 4px rgba(0,0,0,0.7);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       line-height: 1.2;
       letter-spacing: 0.02em;
     }
@@ -431,9 +431,9 @@
 
     .hint-bar {
       font-family: system-ui, -apple-system, sans-serif;
-      position: fixed; bottom: 10px; left: 0; right: 0;
-      text-align: center; font-size: 0.78rem; color: rgba(255,255,255,0.82);
-      z-index: 8; pointer-events: none; text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+      position: fixed; bottom: 12px; left: 0; right: 0; padding: 0 12px;
+      text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.88);
+      z-index: 8; pointer-events: none; text-shadow: 0 1px 6px rgba(0,0,0,0.9);
     }
   </style>
 </head>
@@ -449,7 +449,7 @@
   <div class="moon"></div>
   <canvas id="fxCanvas"></canvas>
 
-  <!-- True 3D Perspective Container for Santa -->
+  <!-- True 3D Perspective Container for Santa (strictly in upper sky) -->
   <div class="santa-stage-3d">
     <div class="santa-track" id="santaEl" title="Tap Santa for a Ho Ho Ho!">
       <svg width="360" height="96" viewBox="0 0 360 96" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -619,7 +619,7 @@
     </div>
   </main>
 
-  <div class="hint-bar">Tap anywhere to awaken the Christmas music & fairy dust ✨</div>
+  <div class="hint-bar">Tap anywhere on the screen for Christmas magic ✨ • Tap Santa for Ho Ho Ho! 🎅</div>
 
   <!-- Personalize Modal -->
   <div class="modal-backdrop" id="shareModal">
@@ -669,9 +669,7 @@
       if (musicStarted) return;
       bgMusic.play().then(() => {
         musicStarted = true;
-      }).catch(() => {
-        // Browsers block unmuted autoplay until first user gesture; retries on next tap
-      });
+      }).catch(() => {});
     }
 
     function unlockAudio() {
@@ -682,7 +680,6 @@
       startBackgroundMusic();
     }
 
-    // Attempt immediate autoplay on load + guarantee start on first tap/click
     window.addEventListener("load", startBackgroundMusic);
     document.addEventListener("pointerdown", unlockAudio);
 
@@ -694,7 +691,7 @@
       setTimeout(() => santaEl.classList.remove("boost"), 1100);
 
       const x = clientX ?? window.innerWidth / 2;
-      const y = clientY ?? window.innerHeight * 0.42;
+      const y = clientY ?? window.innerHeight * 0.16;
 
       const bubble = document.createElement("div");
       bubble.className = "ho-bubble";
@@ -732,7 +729,6 @@
       playHoHoHo(e.clientX, e.clientY);
     });
 
-    // Trigger Ho Ho Ho once per 18s flight loop (right as Santa passes closest and begins flying away)
     const HO_DELAY_MS = 13800;
 
     function scheduleAutoHoHoHo() {
