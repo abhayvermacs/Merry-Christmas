@@ -90,56 +90,62 @@
       z-index: 3;
     }
 
-    /* 3D Approach -> Swirl -> Close-up -> Fly Away Santa & Reindeer */
-    .santa-track {
+    /* True 3D Perspective Stage for Santa */
+    .santa-stage-3d {
       position: fixed;
-      top: 50%;
+      inset: 0;
+      perspective: 950px;
+      pointer-events: none;
+      z-index: 12;
+      overflow: hidden;
+    }
+
+    /* Smooth Cinematic 3D Glide (No jarring 2D flip) */
+    .santa-track {
+      position: absolute;
+      top: 46%;
       left: 50%;
       margin-left: -180px;
       margin-top: -48px;
-      z-index: 12;
+      pointer-events: auto;
       cursor: pointer;
-      filter: drop-shadow(0 0 18px rgba(254, 240, 138, 0.65));
-      transform-origin: center center;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 20px rgba(254, 240, 138, 0.58));
+      transform-style: preserve-3d;
       will-change: transform, opacity;
-      animation: santaSwirl3D 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      animation: santaFlight3D 18s cubic-bezier(0.38, 0.08, 0.58, 0.92) infinite;
     }
     .santa-track.boost {
-      filter: drop-shadow(0 0 34px rgba(254, 240, 138, 1));
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 36px rgba(254, 240, 138, 1));
     }
 
-    @keyframes santaSwirl3D {
+    @keyframes santaFlight3D {
       0% {
         opacity: 0;
-        transform: translate(32vw, -30vh) scale(0.16) rotate(-14deg);
+        transform: translate3d(-48vw, -24vh, -600px) rotateY(22deg) rotateZ(-8deg) scale(0.45);
       }
-      12% {
+      14% {
+        opacity: 0.92;
+        transform: translate3d(-24vw, -16vh, -280px) rotateY(16deg) rotateZ(-6deg) scale(0.68);
+      }
+      35% {
         opacity: 1;
-        transform: translate(18vw, -22vh) scale(0.38) rotate(-8deg);
+        transform: translate3d(-2vw, -4vh, 40px) rotateY(6deg) rotateZ(-2deg) scale(1.02);
       }
-      28% {
+      56% {
         opacity: 1;
-        transform: translate(0vw, -6vh) scale(0.95) rotate(6deg);
+        transform: translate3d(12vw, -12vh, 140px) rotateY(-8deg) rotateZ(4deg) scale(1.12);
       }
-      42% {
+      76% {
         opacity: 1;
-        transform: translate(28vw, 12vh) scale(0.75) rotate(14deg) scaleX(-1);
+        transform: translate3d(2vw, 2vh, 180px) rotateY(-4deg) rotateZ(-2deg) scale(1.16);
       }
-      58% {
-        opacity: 1;
-        transform: translate(-26vw, -16vh) scale(0.88) rotate(-10deg) scaleX(-1);
-      }
-      74% {
-        opacity: 1;
-        transform: translate(0vw, 0vh) scale(1.22) rotate(0deg) scaleX(1);
-      }
-      88% {
-        opacity: 0.9;
-        transform: translate(36vw, -26vh) scale(0.34) rotate(-16deg) scaleX(1);
+      90% {
+        opacity: 0.85;
+        transform: translate3d(38vw, -22vh, -240px) rotateY(-18deg) rotateZ(-10deg) scale(0.62);
       }
       100% {
         opacity: 0;
-        transform: translate(44vw, -36vh) scale(0.08) rotate(-20deg) scaleX(1);
+        transform: translate3d(58vw, -32vh, -650px) rotateY(-24deg) rotateZ(-14deg) scale(0.32);
       }
     }
 
@@ -152,37 +158,37 @@
     .deer-2 .deer-body { animation-delay: 0.16s; }
     .deer-3 .deer-body { animation-delay: 0.32s; }
     @keyframes deerPitch {
-      0%   { transform: translateY(0) rotate(-4deg); }
-      100% { transform: translateY(-4.5px) rotate(5deg); }
+      0%   { transform: translateY(0) rotate(-3deg); }
+      100% { transform: translateY(-4px) rotate(4deg); }
     }
     .leg-front {
       transform-box: fill-box;
       transform-origin: top center;
-      animation: gallopFront 0.4s ease-in-out infinite alternate;
+      animation: gallopFront 0.42s ease-in-out infinite alternate;
     }
     .leg-back {
       transform-box: fill-box;
       transform-origin: top center;
-      animation: gallopBack 0.4s ease-in-out infinite alternate;
+      animation: gallopBack 0.42s ease-in-out infinite alternate;
     }
     .deer-2 .leg-front { animation-delay: 0.12s; }
     .deer-2 .leg-back  { animation-delay: 0.12s; }
     .deer-3 .leg-front { animation-delay: 0.24s; }
     .deer-3 .leg-back  { animation-delay: 0.24s; }
-    @keyframes gallopFront { 0% { transform: rotate(-40deg); } 100% { transform: rotate(28deg); } }
-    @keyframes gallopBack  { 0% { transform: rotate(34deg); } 100% { transform: rotate(-34deg); } }
+    @keyframes gallopFront { 0% { transform: rotate(-36deg); } 100% { transform: rotate(24deg); } }
+    @keyframes gallopBack  { 0% { transform: rotate(30deg); } 100% { transform: rotate(-30deg); } }
 
     .santa-arm {
       transform-box: fill-box;
       transform-origin: bottom left;
-      animation: santaWave 0.9s ease-in-out infinite alternate;
+      animation: santaWave 0.95s ease-in-out infinite alternate;
     }
-    @keyframes santaWave { 0% { transform: rotate(-16deg); } 100% { transform: rotate(24deg); } }
+    @keyframes santaWave { 0% { transform: rotate(-14deg); } 100% { transform: rotate(22deg); } }
 
     .santa-bob {
       transform-box: fill-box;
       transform-origin: bottom center;
-      animation: santaBob 0.68s ease-in-out infinite alternate;
+      animation: santaBob 0.72s ease-in-out infinite alternate;
     }
     @keyframes santaBob { 0% { transform: translateY(0); } 100% { transform: translateY(-2.5px); } }
 
@@ -194,7 +200,7 @@
     @keyframes scarfWave { 0% { transform: skewY(-6deg) scaleX(0.94); } 100% { transform: skewY(8deg) scaleX(1.06); } }
 
     .rudolph-glow { animation: nosePulse 0.85s ease-in-out infinite alternate; }
-    @keyframes nosePulse { 0% { opacity: 0.4; transform: scale(0.9); } 100% { opacity: 0.95; transform: scale(1.3); } }
+    @keyframes nosePulse { 0% { opacity: 0.45; transform: scale(0.9); } 100% { opacity: 0.95; transform: scale(1.3); } }
 
     .ho-bubble {
       position: fixed;
@@ -245,43 +251,6 @@
     .fairy-dot { animation: twinkleDot 2.1s ease-in-out infinite alternate; }
     @keyframes twinkleDot { 0% { opacity: 0.35; } 100% { opacity: 1; } }
 
-    /* Top Bar */
-    .top-bar {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 20;
-      gap: 8px;
-    }
-    .pill-btn {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: rgba(15, 23, 42, 0.62);
-      border: 1px solid rgba(254, 240, 138, 0.38);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      backdrop-filter: blur(10px);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-      transition: transform 0.15s, background 0.2s;
-    }
-    .pill-btn:active { transform: scale(0.95); }
-    .pill-btn.gold {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      border-color: #fef08a;
-      color: #1e1b4b;
-      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.42);
-    }
-
     /* Main Stage */
     .stage {
       position: relative;
@@ -291,7 +260,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 88px 20px 120px;
+      padding: 60px 20px 120px;
       text-align: center;
     }
 
@@ -470,8 +439,8 @@
 </head>
 <body>
 
-  <!-- Real Audio Files (GitHub Pages relative paths) -->
-  <audio id="bgMusic" src="./christmas-song.mp3" loop preload="auto"></audio>
+  <!-- Auto-looping background song + Santa laugh -->
+  <audio id="bgMusic" src="./christmas-song.mp3" autoplay loop preload="auto"></audio>
   <audio id="santaLaugh" src="./ho-ho-ho.mp3" preload="auto"></audio>
 
   <div class="sky"></div>
@@ -480,107 +449,109 @@
   <div class="moon"></div>
   <canvas id="fxCanvas"></canvas>
 
-  <!-- Detailed, Realistic Moving Santa & 3 Galloping Reindeer -->
-  <div class="santa-track" id="santaEl" title="Tap Santa for a Ho Ho Ho!">
-    <svg width="360" height="96" viewBox="0 0 360 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="sleighRed" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#ef4444"/>
-          <stop offset="100%" stop-color="#991b1b"/>
-        </linearGradient>
-        <linearGradient id="coatRed" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#f87171"/>
-          <stop offset="50%" stop-color="#dc2626"/>
-          <stop offset="100%" stop-color="#7f1d1d"/>
-        </linearGradient>
-      </defs>
+  <!-- True 3D Perspective Container for Santa -->
+  <div class="santa-stage-3d">
+    <div class="santa-track" id="santaEl" title="Tap Santa for a Ho Ho Ho!">
+      <svg width="360" height="96" viewBox="0 0 360 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sleighRed" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ef4444"/>
+            <stop offset="100%" stop-color="#7f1d1d"/>
+          </linearGradient>
+          <linearGradient id="coatRed" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f87171"/>
+            <stop offset="50%" stop-color="#dc2626"/>
+            <stop offset="100%" stop-color="#7f1d1d"/>
+          </linearGradient>
+        </defs>
 
-      <!-- Sleigh Runner & Ornate Scrollwork -->
-      <path d="M18 66 Q26 82 68 82 L104 82 Q118 82 124 64" stroke="#fbbf24" stroke-width="4.2" stroke-linecap="round"/>
-      <path d="M36 66 L31 80 M86 66 L91 80" stroke="#d97706" stroke-width="2.8"/>
-      <path d="M24 64 L32 39 L76 39 L88 54 L106 54 L99 68 L28 68 Z" fill="url(#sleighRed)" stroke="#fde68a" stroke-width="1.8"/>
-      <path d="M34 53 Q60 60 94 52" stroke="#fde68a" stroke-width="1.3" opacity="0.75"/>
+        <!-- Sleigh Runner & Ornate Scrollwork -->
+        <path d="M18 66 Q26 82 68 82 L104 82 Q118 82 124 64" stroke="#fbbf24" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M36 66 L31 80 M86 66 L91 80" stroke="#d97706" stroke-width="2.8"/>
+        <path d="M24 64 L32 39 L76 39 L88 54 L106 54 L99 68 L28 68 Z" fill="url(#sleighRed)" stroke="#fde68a" stroke-width="1.8"/>
+        <path d="M34 53 Q60 60 94 52" stroke="#fde68a" stroke-width="1.3" opacity="0.75"/>
 
-      <!-- Stuffed Gift Sack -->
-      <circle cx="42" cy="36" r="12.5" fill="#7c2d12" stroke="#b45309" stroke-width="1.2"/>
-      <rect x="47" y="23" width="11" height="11" fill="#16a34a" stroke="#fde68a" stroke-width="1.2"/>
-      <rect x="33" y="21" width="9.5" height="9.5" fill="#0284c7" stroke="#fde68a" stroke-width="1.2"/>
+        <!-- Stuffed Gift Sack -->
+        <circle cx="42" cy="36" r="12.5" fill="#7c2d12" stroke="#b45309" stroke-width="1.2"/>
+        <rect x="47" y="23" width="11" height="11" fill="#16a34a" stroke="#fde68a" stroke-width="1.2"/>
+        <rect x="33" y="21" width="9.5" height="9.5" fill="#0284c7" stroke="#fde68a" stroke-width="1.2"/>
 
-      <!-- Realistic Santa -->
-      <g class="santa-bob">
-        <path class="scarf-flutter" d="M62 36 Q44 37 34 47 Q46 45 62 42 Z" fill="#fef08a"/>
-        <path d="M56 39 L77 39 L75 54 L56 54 Z" fill="url(#coatRed)"/>
-        <path d="M65 39 L67 54" stroke="#fff" stroke-width="2.6"/>
-        <path d="M56 49 L76 49" stroke="#1e293b" stroke-width="2.8"/>
-        <rect x="64" y="47" width="5" height="4" fill="#fbbf24" rx="0.6"/>
-        <g class="santa-arm">
-          <path d="M70 40 L84 27" stroke="#dc2626" stroke-width="5.2" stroke-linecap="round"/>
-          <circle cx="84" cy="27" r="2.6" fill="#fff"/>
-          <circle cx="86" cy="25" r="3" fill="#b91c1c"/>
+        <!-- Santa -->
+        <g class="santa-bob">
+          <path class="scarf-flutter" d="M62 36 Q44 37 34 47 Q46 45 62 42 Z" fill="#fef08a"/>
+          <path d="M56 39 L77 39 L75 54 L56 54 Z" fill="url(#coatRed)"/>
+          <path d="M65 39 L67 54" stroke="#fff" stroke-width="2.6"/>
+          <path d="M56 49 L76 49" stroke="#1e293b" stroke-width="2.8"/>
+          <rect x="64" y="47" width="5" height="4" fill="#fbbf24" rx="0.6"/>
+          <g class="santa-arm">
+            <path d="M70 40 L84 27" stroke="#dc2626" stroke-width="5.2" stroke-linecap="round"/>
+            <circle cx="84" cy="27" r="2.6" fill="#fff"/>
+            <circle cx="86" cy="25" r="3" fill="#b91c1c"/>
+          </g>
+          <circle cx="67" cy="31" r="7.2" fill="#fed7aa"/>
+          <circle cx="71" cy="31" r="1.4" fill="#f87171" opacity="0.65"/>
+          <circle cx="70" cy="29.5" r="1.6" stroke="#fbbf24" stroke-width="0.9" fill="none"/>
+          <path d="M60 32 Q67 44 75 32 Q71 36 67 35 Q63 36 60 32 Z" fill="#f8fafc"/>
+          <path d="M60 27 Q67 10 76 27 Z" fill="url(#coatRed)"/>
+          <path d="M59 27 L76 27" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="77" cy="17" r="3" fill="#fff"/>
         </g>
-        <circle cx="67" cy="31" r="7.2" fill="#fed7aa"/>
-        <circle cx="71" cy="31" r="1.4" fill="#f87171" opacity="0.65"/>
-        <circle cx="70" cy="29.5" r="1.6" stroke="#fbbf24" stroke-width="0.9" fill="none"/>
-        <path d="M60 32 Q67 44 75 32 Q71 36 67 35 Q63 36 60 32 Z" fill="#f8fafc"/>
-        <path d="M60 27 Q67 10 76 27 Z" fill="url(#coatRed)"/>
-        <path d="M59 27 L76 27" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="77" cy="17" r="3" fill="#fff"/>
-      </g>
 
-      <!-- Glowing Golden Reins -->
-      <path d="M78 44 Q126 56 170 42" stroke="#fde68a" stroke-width="1.35" opacity="0.88"/>
-      <path d="M78 44 Q156 58 232 38" stroke="#fde68a" stroke-width="1.35" opacity="0.88"/>
-      <path d="M78 44 Q188 60 294 35" stroke="#fde68a" stroke-width="1.35" opacity="0.88"/>
+        <!-- Glowing Golden Reins -->
+        <path d="M78 44 Q126 56 170 42" stroke="#fde68a" stroke-width="1.35" opacity="0.88"/>
+        <path d="M78 44 Q156 58 232 38" stroke="#fde68a" stroke-width="1.35" opacity="0.88"/>
+        <path d="M78 44 Q188 60 294 35" stroke="#fde68a" stroke-width="1.35" opacity="0.88"/>
 
-      <!-- Reindeer 3 -->
-      <g class="deer-3" transform="translate(150, 34)">
-        <g class="deer-body">
-          <path class="leg-back" d="M10 22 L4 39" stroke="#78350f" stroke-width="2.9" stroke-linecap="round"/>
-          <path class="leg-back" d="M15 22 L11 40" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
-          <path class="leg-front" d="M25 22 L31 39" stroke="#92400e" stroke-width="2.9" stroke-linecap="round"/>
-          <path class="leg-front" d="M29 22 L36 38" stroke="#92400e" stroke-width="2.6" stroke-linecap="round"/>
-          <ellipse cx="19" cy="18" rx="14.5" ry="7.2" fill="#92400e"/>
-          <path d="M28 14 L36 3" stroke="#92400e" stroke-width="4.6" stroke-linecap="round"/>
-          <ellipse cx="38" cy="3" rx="6.6" ry="4" fill="#92400e"/>
-          <path d="M36 0 L34 -11 M36 -4 L41 -8 M33 -6 L29 -8" stroke="#fde68a" stroke-width="1.7" stroke-linecap="round"/>
-          <circle cx="44" cy="3" r="1.8" fill="#1f2937"/>
-          <path d="M31 12 L27 18" stroke="#fbbf24" stroke-width="2.1"/>
+        <!-- Reindeer 3 -->
+        <g class="deer-3" transform="translate(150, 34)">
+          <g class="deer-body">
+            <path class="leg-back" d="M10 22 L4 39" stroke="#78350f" stroke-width="2.9" stroke-linecap="round"/>
+            <path class="leg-back" d="M15 22 L11 40" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="leg-front" d="M25 22 L31 39" stroke="#92400e" stroke-width="2.9" stroke-linecap="round"/>
+            <path class="leg-front" d="M29 22 L36 38" stroke="#92400e" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="19" cy="18" rx="14.5" ry="7.2" fill="#92400e"/>
+            <path d="M28 14 L36 3" stroke="#92400e" stroke-width="4.6" stroke-linecap="round"/>
+            <ellipse cx="38" cy="3" rx="6.6" ry="4" fill="#92400e"/>
+            <path d="M36 0 L34 -11 M36 -4 L41 -8 M33 -6 L29 -8" stroke="#fde68a" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="44" cy="3" r="1.8" fill="#1f2937"/>
+            <path d="M31 12 L27 18" stroke="#fbbf24" stroke-width="2.1"/>
+          </g>
         </g>
-      </g>
 
-      <!-- Reindeer 2 -->
-      <g class="deer-2" transform="translate(212, 30)">
-        <g class="deer-body">
-          <path class="leg-back" d="M10 22 L4 39" stroke="#78350f" stroke-width="2.9" stroke-linecap="round"/>
-          <path class="leg-back" d="M15 22 L11 40" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
-          <path class="leg-front" d="M25 22 L31 39" stroke="#a16207" stroke-width="2.9" stroke-linecap="round"/>
-          <path class="leg-front" d="M29 22 L36 38" stroke="#a16207" stroke-width="2.6" stroke-linecap="round"/>
-          <ellipse cx="19" cy="18" rx="14.5" ry="7.2" fill="#a16207"/>
-          <path d="M28 14 L36 3" stroke="#a16207" stroke-width="4.6" stroke-linecap="round"/>
-          <ellipse cx="38" cy="3" rx="6.6" ry="4" fill="#a16207"/>
-          <path d="M36 0 L34 -11 M36 -4 L41 -8 M33 -6 L29 -8" stroke="#fde68a" stroke-width="1.7" stroke-linecap="round"/>
-          <circle cx="44" cy="3" r="1.8" fill="#1f2937"/>
-          <path d="M31 12 L27 18" stroke="#fbbf24" stroke-width="2.1"/>
+        <!-- Reindeer 2 -->
+        <g class="deer-2" transform="translate(212, 30)">
+          <g class="deer-body">
+            <path class="leg-back" d="M10 22 L4 39" stroke="#78350f" stroke-width="2.9" stroke-linecap="round"/>
+            <path class="leg-back" d="M15 22 L11 40" stroke="#78350f" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="leg-front" d="M25 22 L31 39" stroke="#a16207" stroke-width="2.9" stroke-linecap="round"/>
+            <path class="leg-front" d="M29 22 L36 38" stroke="#a16207" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="19" cy="18" rx="14.5" ry="7.2" fill="#a16207"/>
+            <path d="M28 14 L36 3" stroke="#a16207" stroke-width="4.6" stroke-linecap="round"/>
+            <ellipse cx="38" cy="3" rx="6.6" ry="4" fill="#a16207"/>
+            <path d="M36 0 L34 -11 M36 -4 L41 -8 M33 -6 L29 -8" stroke="#fde68a" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="44" cy="3" r="1.8" fill="#1f2937"/>
+            <path d="M31 12 L27 18" stroke="#fbbf24" stroke-width="2.1"/>
+          </g>
         </g>
-      </g>
 
-      <!-- Reindeer 1 (Rudolph) -->
-      <g class="deer-1" transform="translate(278, 25)">
-        <g class="deer-body">
-          <path class="leg-back" d="M10 22 L3 40" stroke="#713f12" stroke-width="3.1" stroke-linecap="round"/>
-          <path class="leg-back" d="M16 22 L12 41" stroke="#713f12" stroke-width="2.8" stroke-linecap="round"/>
-          <path class="leg-front" d="M26 22 L33 40" stroke="#b45309" stroke-width="3.1" stroke-linecap="round"/>
-          <path class="leg-front" d="M31 22 L39 39" stroke="#b45309" stroke-width="2.8" stroke-linecap="round"/>
-          <ellipse cx="20" cy="18" rx="15.5" ry="7.6" fill="#b45309"/>
-          <path d="M29 14 L38 2" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="40" cy="2" rx="7.2" ry="4.3" fill="#b45309"/>
-          <path d="M38 -1 L36 -12 M38 -5 L44 -9 M35 -7 L30 -10" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M32 12 L28 19" stroke="#ef4444" stroke-width="2.6"/>
-          <circle cx="47.5" cy="2" r="3.6" fill="#ff2a2a"/>
-          <circle class="rudolph-glow" cx="47.5" cy="2" r="9.5" fill="#ff2a2a"/>
+        <!-- Reindeer 1 (Rudolph) -->
+        <g class="deer-1" transform="translate(278, 25)">
+          <g class="deer-body">
+            <path class="leg-back" d="M10 22 L3 40" stroke="#713f12" stroke-width="3.1" stroke-linecap="round"/>
+            <path class="leg-back" d="M16 22 L12 41" stroke="#713f12" stroke-width="2.8" stroke-linecap="round"/>
+            <path class="leg-front" d="M26 22 L33 40" stroke="#b45309" stroke-width="3.1" stroke-linecap="round"/>
+            <path class="leg-front" d="M31 22 L39 39" stroke="#b45309" stroke-width="2.8" stroke-linecap="round"/>
+            <ellipse cx="20" cy="18" rx="15.5" ry="7.6" fill="#b45309"/>
+            <path d="M29 14 L38 2" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="40" cy="2" rx="7.2" ry="4.3" fill="#b45309"/>
+            <path d="M38 -1 L36 -12 M38 -5 L44 -9 M35 -7 L30 -10" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M32 12 L28 19" stroke="#ef4444" stroke-width="2.6"/>
+            <circle cx="47.5" cy="2" r="3.6" fill="#ff2a2a"/>
+            <circle class="rudolph-glow" cx="47.5" cy="2" r="9.5" fill="#ff2a2a"/>
+          </g>
         </g>
-      </g>
-    </svg>
+      </svg>
+    </div>
   </div>
 
   <!-- Fairytale Misty Mountains, Snowy Forest & Storybook Cottages -->
@@ -616,12 +587,6 @@
     <rect x="849" y="132" width="13" height="13" fill="#fef08a" rx="2"/>
   </svg>
 
-  <!-- Top Controls -->
-  <div class="top-bar">
-    <button class="pill-btn" id="musicBtn">🎵 Play Song</button>
-    <button class="pill-btn gold" id="openShareBtn">✨ Send Christmas Magic</button>
-  </div>
-
   <!-- Main Stage -->
   <main class="stage">
     <h1 class="title" id="heading">A Christmas Surprise for You! 🎄</h1>
@@ -646,7 +611,7 @@
       <div class="card-badge">🎄✨🎁</div>
       <h2 id="cardTitle">Merry Christmas!</h2>
       <p id="giftMsg">Wishing you a magical season filled with warmth, laughter, sweet memories, and endless joy. You are truly special!</p>
-      <div class="card-from" id="giftFrom">— With warm wishes</div>
+      <div class="card-from" id="giftFrom">— From Abhay Verma</div>
       <div class="card-actions">
         <button class="action-btn action-primary" id="cardShareBtn">Send to a Friend</button>
         <button class="action-btn action-secondary" id="replayBtn">Replay Magic</button>
@@ -654,7 +619,7 @@
     </div>
   </main>
 
-  <div class="hint-bar">Watch Santa swirl toward you—tap him or anywhere for fairy dust ✨</div>
+  <div class="hint-bar">Tap anywhere to awaken the Christmas music & fairy dust ✨</div>
 
   <!-- Personalize Modal -->
   <div class="modal-backdrop" id="shareModal">
@@ -666,7 +631,7 @@
       <label for="msgInput">Your Message</label>
       <textarea id="msgInput" placeholder="Merry Christmas! Wishing you warmth, smiles, and magic!"></textarea>
       <label for="fromInput">Your Name</label>
-      <input type="text" id="fromInput" placeholder="e.g., Abhay" />
+      <input type="text" id="fromInput" placeholder="e.g., Your Name" />
       <div class="modal-btns">
         <button class="btn-wa" id="waSendBtn">WhatsApp</button>
         <button class="btn-copy" id="copyLinkBtn">Copy Link</button>
@@ -676,55 +641,52 @@
   </div>
 
   <script>
-    // ---------- 1. Personalization from URL ----------
+    // ---------- 1. Personalization from URL (Default sender: Abhay Verma) ----------
     const params = new URLSearchParams(window.location.search);
     const paramTo = params.get("to")?.trim();
     const paramMsg = params.get("msg")?.trim();
-    const paramFrom = params.get("from")?.trim();
+    const paramFrom = params.get("from")?.trim() || "Abhay Verma";
+
     if (paramTo) {
       document.getElementById("heading").textContent = `A Christmas Surprise for ${paramTo}! 🎄`;
       document.getElementById("cardTitle").textContent = `Merry Christmas, ${paramTo}!`;
     }
     if (paramMsg) document.getElementById("giftMsg").textContent = paramMsg;
-    if (paramFrom) document.getElementById("giftFrom").textContent = `— From ${paramFrom}`;
+    document.getElementById("giftFrom").textContent = `— From ${paramFrom}`;
 
-    // ---------- 2. Real Song & Non-Overlapping "Ho Ho Ho!" ----------
+    // ---------- 2. Auto-Looping Background Song & Non-Overlapping "Ho Ho Ho!" ----------
     const bgMusic = document.getElementById("bgMusic");
     const santaLaugh = document.getElementById("santaLaugh");
-    const musicBtn = document.getElementById("musicBtn");
     const santaEl = document.getElementById("santaEl");
-    let isPlaying = false;
+    let musicStarted = false;
     let audioUnlocked = false;
     let isHoPlaying = false;
     let hoTimer = null;
 
-    function unlockAudio() {
-      if (audioUnlocked) return;
-      audioUnlocked = true;
-      santaLaugh.load();
-    }
-    document.addEventListener("pointerdown", unlockAudio, { once: true });
+    bgMusic.volume = 0.5;
 
-    musicBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      unlockAudio();
-      if (!isPlaying) {
-        bgMusic.volume = 0.5;
-        bgMusic.play().then(() => {
-          musicBtn.textContent = "⏸ Pause Song";
-          isPlaying = true;
-        }).catch(() => {
-          musicBtn.textContent = "⚠️ Add christmas-song.mp3";
-        });
-      } else {
-        bgMusic.pause();
-        musicBtn.textContent = "🎵 Play Song";
-        isPlaying = false;
+    function startBackgroundMusic() {
+      if (musicStarted) return;
+      bgMusic.play().then(() => {
+        musicStarted = true;
+      }).catch(() => {
+        // Browsers block unmuted autoplay until first user gesture; retries on next tap
+      });
+    }
+
+    function unlockAudio() {
+      if (!audioUnlocked) {
+        audioUnlocked = true;
+        santaLaugh.load();
       }
-    });
+      startBackgroundMusic();
+    }
+
+    // Attempt immediate autoplay on load + guarantee start on first tap/click
+    window.addEventListener("load", startBackgroundMusic);
+    document.addEventListener("pointerdown", unlockAudio);
 
     function playHoHoHo(clientX, clientY) {
-      // Prevent overlapping or rapid re-triggering
       if (isHoPlaying) return;
       isHoPlaying = true;
 
@@ -760,7 +722,6 @@
         }
       });
 
-      // Safety unlock in case the audio file fails silently
       setTimeout(unlock, 3500);
       spawnBurst(x, y, 42);
     }
@@ -771,8 +732,8 @@
       playHoHoHo(e.clientX, e.clientY);
     });
 
-    // Trigger Ho Ho Ho once per loop, clearing any old timer first
-    const HO_DELAY_MS = 12200;
+    // Trigger Ho Ho Ho once per 18s flight loop (right as Santa passes closest and begins flying away)
+    const HO_DELAY_MS = 13800;
 
     function scheduleAutoHoHoHo() {
       if (hoTimer) clearTimeout(hoTimer);
@@ -874,7 +835,7 @@
     }
 
     document.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".modal") || e.target.closest(".pill-btn")) return;
+      if (e.target.closest(".modal")) return;
       spawnBurst(e.clientX, e.clientY, 12);
     });
     document.addEventListener("pointermove", (e) => {
@@ -888,8 +849,8 @@
       const rect = santaEl.getBoundingClientRect();
       const op = parseFloat(getComputedStyle(santaEl).opacity);
       if (op > 0.2 && rect.width > 30) {
-        if (Math.random() < 0.9) spawnTrail(rect.left + rect.width * 0.25, rect.top + rect.height * 0.72, true);
-        if (Math.random() < 0.45) spawnTrail(rect.left + rect.width * 0.8, rect.top + rect.height * 0.35, true);
+        if (Math.random() < 0.9) spawnTrail(rect.left + rect.width * 0.22, rect.top + rect.height * 0.72, true);
+        if (Math.random() < 0.45) spawnTrail(rect.left + rect.width * 0.82, rect.top + rect.height * 0.32, true);
       }
 
       for (const st of stars) {
@@ -988,7 +949,6 @@
 
     // ---------- 6. Share Modal ----------
     const shareModal = document.getElementById("shareModal");
-    document.getElementById("openShareBtn").addEventListener("click", () => shareModal.classList.add("open"));
     document.getElementById("cardShareBtn").addEventListener("click", () => shareModal.classList.add("open"));
     document.getElementById("closeModalBtn").addEventListener("click", () => shareModal.classList.remove("open"));
     shareModal.addEventListener("click", (e) => { if (e.target === shareModal) shareModal.classList.remove("open"); });
