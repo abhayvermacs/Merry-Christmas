@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>A Fairytale Christmas Surprise! 🎄✨</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%;
-      min-height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       font-family: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
       background: #040711;
       color: #fff;
       user-select: none;
+      touch-action: manipulation;
     }
 
     /* Enchanted Twilight Sky */
@@ -59,13 +60,13 @@
       100% { transform: translateX(-6%) skewX(-8deg) scaleY(0.95); }
     }
 
-    /* Full Harvest Moon */
+    /* Responsive Full Harvest Moon */
     .moon {
       position: fixed;
-      top: 44px;
-      right: 9%;
-      width: 108px;
-      height: 108px;
+      top: max(28px, 5dvh);
+      right: 8%;
+      width: clamp(64px, 16vw, 108px);
+      height: clamp(64px, 16vw, 108px);
       border-radius: 50%;
       background:
         radial-gradient(circle at 28% 36%, rgba(180, 145, 70, 0.26) 0%, transparent 18%),
@@ -100,18 +101,23 @@
       overflow: hidden;
     }
 
-    /* Smooth Cinematic 3D Glide strictly across the upper sky above text */
+    /* Responsive Smooth 3D Glide strictly across the upper sky above text */
     .santa-track {
       position: absolute;
-      top: 14%;
+      top: 13dvh;
       left: 50%;
-      margin-left: -180px;
-      margin-top: -48px;
+      width: min(82vw, 350px);
+      transform: translateX(-50%);
       pointer-events: none;
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 20px rgba(254, 240, 138, 0.58));
       transform-style: preserve-3d;
       will-change: transform, opacity;
       animation: santaFlight3D 18s cubic-bezier(0.38, 0.08, 0.58, 0.92) infinite;
+    }
+    .santa-track svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
     .santa-track.boost {
       filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 36px rgba(254, 240, 138, 1));
@@ -120,31 +126,31 @@
     @keyframes santaFlight3D {
       0% {
         opacity: 0;
-        transform: translate3d(-52vw, -4vh, -560px) rotateY(22deg) rotateZ(-6deg) scale(0.42);
+        transform: translate3d(-110vw, -2vh, -560px) rotateY(22deg) rotateZ(-6deg) scale(0.42);
       }
       16% {
         opacity: 0.95;
-        transform: translate3d(-26vw, 2vh, -240px) rotateY(15deg) rotateZ(-4deg) scale(0.68);
+        transform: translate3d(-72vw, 1vh, -240px) rotateY(15deg) rotateZ(-4deg) scale(0.68);
       }
       38% {
         opacity: 1;
-        transform: translate3d(-4vw, 6vh, 40px) rotateY(6deg) rotateZ(-2deg) scale(0.95);
+        transform: translate3d(-50%, 3vh, 40px) rotateY(6deg) rotateZ(-2deg) scale(0.95);
       }
       58% {
         opacity: 1;
-        transform: translate3d(14vw, -2vh, 110px) rotateY(-8deg) rotateZ(3deg) scale(1.04);
+        transform: translate3d(-20%, -1vh, 110px) rotateY(-8deg) rotateZ(3deg) scale(1.04);
       }
       76% {
         opacity: 1;
-        transform: translate3d(4vw, 4vh, 140px) rotateY(-4deg) rotateZ(-2deg) scale(1.06);
+        transform: translate3d(-40%, 2vh, 140px) rotateY(-4deg) rotateZ(-2deg) scale(1.06);
       }
       90% {
         opacity: 0.85;
-        transform: translate3d(38vw, -4vh, -240px) rotateY(-18deg) rotateZ(-8deg) scale(0.6);
+        transform: translate3d(25vw, -2vh, -240px) rotateY(-18deg) rotateZ(-8deg) scale(0.6);
       }
       100% {
         opacity: 0;
-        transform: translate3d(58vw, -10vh, -620px) rotateY(-24deg) rotateZ(-12deg) scale(0.3);
+        transform: translate3d(65vw, -6vh, -620px) rotateY(-24deg) rotateZ(-12deg) scale(0.3);
       }
     }
 
@@ -203,22 +209,23 @@
 
     .ho-bubble {
       position: fixed;
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 999px;
       background: linear-gradient(135deg, #fef9c3, #fde047);
       color: #7f1d1d;
       font-family: system-ui, -apple-system, sans-serif;
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: clamp(0.85rem, 3.4vw, 0.98rem);
       box-shadow: 0 8px 26px rgba(0,0,0,0.48), 0 0 22px rgba(253, 224, 71, 0.75);
       pointer-events: none;
       z-index: 30;
+      white-space: nowrap;
       animation: floatUp 1.6s ease-out forwards;
     }
     @keyframes floatUp {
       0% { opacity: 0; transform: translate(-50%, 0) scale(0.7); }
-      20% { opacity: 1; transform: translate(-50%, -22px) scale(1.08); }
-      100% { opacity: 0; transform: translate(-50%, -86px) scale(0.95); }
+      20% { opacity: 1; transform: translate(-50%, -18px) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -72px) scale(0.95); }
     }
 
     /* Fairytale Misty Mountain & Village Scenery */
@@ -227,13 +234,13 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 220px;
+      height: clamp(130px, 24dvh, 220px);
       pointer-events: none;
       z-index: 2;
     }
     .smoke-puff {
       position: fixed;
-      bottom: 112px;
+      bottom: clamp(65px, 12dvh, 112px);
       width: 10px;
       height: 10px;
       border-radius: 50%;
@@ -245,54 +252,59 @@
     }
     @keyframes smokeRise {
       0% { opacity: 0.6; transform: translate(0, 0) scale(1); }
-      100% { opacity: 0; transform: translate(26px, -100px) scale(3.4); }
+      100% { opacity: 0; transform: translate(26px, -90px) scale(3.2); }
     }
     .fairy-dot { animation: twinkleDot 2.1s ease-in-out infinite alternate; }
     @keyframes twinkleDot { 0% { opacity: 0.35; } 100% { opacity: 1; } }
 
-    /* Main Stage */
+    /* Main Stage (mobile-tuned vertical centering) */
     .stage {
       position: relative;
       z-index: 10;
-      min-height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 180px 20px 100px;
+      padding: clamp(110px, 22dvh, 180px) 18px clamp(68px, 12dvh, 100px);
       text-align: center;
     }
 
     .title {
-      font-size: clamp(1.75rem, 5.4vw, 2.6rem);
+      font-size: clamp(1.5rem, 6.2vw, 2.6rem);
       font-weight: 700;
       color: #fef08a;
       text-shadow: 0 2px 26px rgba(251, 191, 36, 0.6), 0 1px 4px rgba(0,0,0,0.7);
       margin-bottom: 10px;
-      line-height: 1.2;
-      letter-spacing: 0.02em;
+      line-height: 1.22;
+      letter-spacing: 0.015em;
     }
     .subtitle {
       font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.96rem;
+      font-size: clamp(0.88rem, 3.6vw, 0.98rem);
       color: #e2e8f0;
-      margin-bottom: 28px;
-      max-width: 420px;
+      margin-bottom: clamp(20px, 4dvh, 28px);
+      max-width: 400px;
+      line-height: 1.45;
       text-shadow: 0 2px 8px rgba(0,0,0,0.7);
     }
 
     /* Stage 1: Glowing Fairytale Charms */
-    .charms-row { display: flex; justify-content: center; gap: 20px; }
+    .charms-row {
+      display: flex;
+      justify-content: center;
+      gap: clamp(14px, 5vw, 22px);
+    }
     .charm {
-      width: 74px;
-      height: 74px;
+      width: clamp(62px, 18vw, 76px);
+      height: clamp(62px, 18vw, 76px);
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), rgba(254, 240, 138, 0.08));
       border: 2px solid rgba(254, 240, 138, 0.72);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.15rem;
+      font-size: clamp(1.7rem, 6vw, 2.15rem);
       cursor: pointer;
       backdrop-filter: blur(8px);
       box-shadow: 0 0 28px rgba(254, 240, 138, 0.35), inset 0 0 14px rgba(255,255,255,0.22);
@@ -317,15 +329,22 @@
     .gift-wrap.active { display: flex; }
     .gift-aura {
       position: absolute;
-      width: 260px; height: 260px;
+      width: clamp(200px, 55vw, 260px);
+      height: clamp(200px, 55vw, 260px);
       border-radius: 50%;
       background: radial-gradient(circle, rgba(254, 240, 138, 0.46) 0%, rgba(251, 191, 36, 0.14) 45%, transparent 72%);
-      top: -54px; pointer-events: none;
+      top: -46px; pointer-events: none;
       animation: pulseAura 2.4s ease-in-out infinite alternate;
     }
     @keyframes pulseAura { 0% { transform: scale(0.92); opacity: 0.65; } 100% { transform: scale(1.16); opacity: 1; } }
 
-    .gift-box { position: relative; width: 164px; height: 138px; z-index: 2; animation: gentleBounce 2.2s infinite ease-in-out; }
+    .gift-box {
+      position: relative;
+      width: 156px;
+      height: 132px;
+      z-index: 2;
+      animation: gentleBounce 2.2s infinite ease-in-out;
+    }
     @keyframes gentleBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-11px); } }
     .gift-box.shake { animation: shakeBox 0.45s ease-in-out; }
     @keyframes shakeBox {
@@ -336,18 +355,18 @@
       80% { transform: rotate(8deg) scale(1.03); }
     }
     .box-body {
-      position: absolute; bottom: 0; width: 164px; height: 104px; border-radius: 10px;
+      position: absolute; bottom: 0; width: 156px; height: 98px; border-radius: 10px;
       background: linear-gradient(145deg, #f43f5e 0%, #be123c 55%, #881337 100%);
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65), inset 0 2px 10px rgba(255,255,255,0.28);
     }
     .box-body::before {
       content: ""; position: absolute; left: 50%; transform: translateX(-50%);
-      width: 30px; height: 100%;
+      width: 28px; height: 100%;
       background: linear-gradient(90deg, #d97706, #fef08a, #d97706);
       box-shadow: 0 0 14px rgba(254, 240, 138, 0.45);
     }
     .box-lid {
-      position: absolute; top: 0; left: -9px; width: 182px; height: 38px; border-radius: 8px;
+      position: absolute; top: 0; left: -9px; width: 174px; height: 36px; border-radius: 8px;
       background: linear-gradient(145deg, #fb7185 0%, #e11d48 55%, #9f1239 100%);
       box-shadow: 0 8px 22px rgba(0,0,0,0.42);
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
@@ -355,32 +374,38 @@
     }
     .box-lid::before {
       content: ""; position: absolute; left: 50%; transform: translateX(-50%);
-      width: 30px; height: 100%;
+      width: 28px; height: 100%;
       background: linear-gradient(90deg, #d97706, #fef08a, #d97706);
     }
     .bow {
       position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
-      width: 72px; height: 26px; display: flex; justify-content: space-between;
+      width: 70px; height: 24px; display: flex; justify-content: space-between;
     }
     .bow::before, .bow::after {
-      content: ""; width: 33px; height: 24px; border: 6px solid #fef08a;
+      content: ""; width: 32px; height: 22px; border: 6px solid #fef08a;
       border-radius: 50% 50% 0 50%; box-shadow: 0 0 12px rgba(254, 240, 138, 0.55);
     }
     .bow::after { border-radius: 50% 50% 50% 0; }
-    .gift-box.opened .box-lid { transform: translateY(-135px) rotate(-26deg); opacity: 0; }
+    .gift-box.opened .box-lid { transform: translateY(-130px) rotate(-26deg); opacity: 0; }
 
     .tap-counter {
       font-family: system-ui, -apple-system, sans-serif;
-      margin-top: 18px; font-size: 0.9rem; color: #fef08a; font-weight: 700;
+      margin-top: 16px; font-size: 0.88rem; color: #fef08a; font-weight: 700;
       background: rgba(0,0,0,0.44); padding: 7px 16px; border-radius: 999px;
       border: 1px solid rgba(254, 240, 138, 0.42); backdrop-filter: blur(6px);
     }
 
     /* Stage 3: Storybook Parchment & Gold Card */
     .card {
-      display: none; width: 100%; max-width: 416px;
+      display: none;
+      width: 100%;
+      max-width: min(92vw, 410px);
+      max-height: 62dvh;
+      overflow-y: auto;
       background: linear-gradient(175deg, #fffdf7 0%, #fef3c7 100%);
-      color: #1e293b; border-radius: 24px; padding: 32px 24px 26px;
+      color: #1e293b;
+      border-radius: 22px;
+      padding: clamp(20px, 5vw, 30px) clamp(16px, 4.5vw, 24px);
       border: 2px solid #eab308;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68), 0 0 55px rgba(254, 240, 138, 0.32);
       animation: cardPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -390,12 +415,24 @@
       from { opacity: 0; transform: scale(0.8) translateY(26px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .card-badge { font-size: 2.2rem; margin-bottom: 6px; }
-    .card h2 { color: #9f1239; font-size: 1.65rem; margin-bottom: 10px; }
-    .card p { font-family: system-ui, -apple-system, sans-serif; color: #334155; font-size: 1rem; line-height: 1.65; margin-bottom: 16px; white-space: pre-wrap; }
-    .card-from { font-weight: 700; color: #78350f; font-size: 1.08rem; margin-bottom: 20px; font-style: italic; }
+    .card-badge { font-size: clamp(1.7rem, 6vw, 2.2rem); margin-bottom: 6px; }
+    .card h2 { color: #9f1239; font-size: clamp(1.35rem, 5vw, 1.65rem); margin-bottom: 8px; }
+    .card p {
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #334155;
+      font-size: clamp(0.92rem, 3.6vw, 1rem);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      white-space: pre-wrap;
+    }
+    .card-from { font-weight: 700; color: #78350f; font-size: clamp(0.96rem, 3.8vw, 1.08rem); margin-bottom: 18px; font-style: italic; }
     .card-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .action-btn { font-family: system-ui, -apple-system, sans-serif; border: none; border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .action-btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      border: none; border-radius: 999px;
+      padding: 10px 18px; font-weight: 700;
+      font-size: 0.88rem; cursor: pointer;
+    }
     .action-primary { background: #9f1239; color: #fff; }
     .action-secondary { background: #fde68a; color: #78350f; }
 
@@ -403,44 +440,53 @@
     .modal-backdrop {
       display: none; position: fixed; inset: 0;
       background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(8px);
-      z-index: 40; align-items: center; justify-content: center; padding: 20px;
+      z-index: 40; align-items: center; justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       font-family: system-ui, -apple-system, sans-serif;
-      width: 100%; max-width: 400px; background: #0f172a;
-      border: 1px solid rgba(254, 240, 138, 0.45); border-radius: 20px;
-      padding: 22px; color: #fff; text-align: left;
+      width: 100%; max-width: 400px;
+      max-height: 90dvh; overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      border-radius: 20px; padding: 20px; color: #fff; text-align: left;
       box-shadow: 0 24px 60px rgba(0,0,0,0.65);
     }
-    .modal h3 { color: #fef08a; margin-bottom: 6px; font-size: 1.25rem; }
-    .modal small { color: #cbd5e1; display: block; margin-bottom: 14px; line-height: 1.4; }
+    .modal h3 { color: #fef08a; margin-bottom: 6px; font-size: 1.2rem; }
+    .modal small { color: #cbd5e1; display: block; margin-bottom: 12px; line-height: 1.4; }
     .modal label { display: block; font-size: 0.82rem; color: #e2e8f0; margin-bottom: 4px; margin-top: 10px; font-weight: 600; }
     .modal input, .modal textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
+      width: 100%; padding: 11px 12px; border-radius: 10px;
       border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
-      color: #fff; font-size: 0.92rem; font-family: inherit;
+      color: #fff; font-size: 16px; font-family: inherit;
     }
     .modal textarea { resize: vertical; min-height: 76px; }
     .modal-btns { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-    .modal-btns button { flex: 1; padding: 10px 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+    .modal-btns button { flex: 1; min-width: 120px; padding: 11px 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
     .btn-wa { background: #22c55e; color: #052e16; }
     .btn-copy { background: #fde68a; color: #451a03; }
-    .btn-close { background: rgba(255,255,255,0.12); color: #fff; width: 100%; margin-top: 8px; padding: 9px; border: none; border-radius: 10px; cursor: pointer; }
+    .btn-close { background: rgba(255,255,255,0.12); color: #fff; width: 100%; margin-top: 8px; padding: 10px; border: none; border-radius: 10px; cursor: pointer; font-size: 0.9rem; }
 
     .hint-bar {
       font-family: system-ui, -apple-system, sans-serif;
-      position: fixed; bottom: 12px; left: 0; right: 0; padding: 0 12px;
-      text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.88);
-      z-index: 8; pointer-events: none; text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+      position: fixed;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 0; right: 0; padding: 0 14px;
+      text-align: center;
+      font-size: clamp(0.76rem, 3.1vw, 0.84rem);
+      color: rgba(255,255,255,0.88);
+      z-index: 8; pointer-events: none;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
     }
   </style>
 </head>
 <body>
 
   <!-- Auto-looping background song + Santa laugh -->
-  <audio id="bgMusic" src="./christmas-song.mp3" autoplay loop preload="auto"></audio>
-  <audio id="santaLaugh" src="./ho-ho-ho.mp3" preload="auto"></audio>
+  <audio id="bgMusic" src="./christmas-song.mp3" autoplay loop preload="auto" playsinline></audio>
+  <audio id="santaLaugh" src="./ho-ho-ho.mp3" preload="auto" playsinline></audio>
 
   <div class="sky"></div>
   <div class="aurora"></div>
@@ -451,7 +497,7 @@
   <!-- True 3D Perspective Container for Santa (strictly in upper sky) -->
   <div class="santa-stage-3d">
     <div class="santa-track" id="santaEl">
-      <svg width="360" height="96" viewBox="0 0 360 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 360 96" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="sleighRed" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#ef4444"/>
@@ -653,36 +699,35 @@
     if (paramMsg) document.getElementById("giftMsg").textContent = paramMsg;
     document.getElementById("giftFrom").textContent = `— From ${paramFrom}`;
 
-    // ---------- 2. Auto-Start Background Song & Center-Only "Ho Ho Ho!" ----------
+    // ---------- 2. Auto-Start Background Song & Reliable Center "Ho Ho Ho!" ----------
     const bgMusic = document.getElementById("bgMusic");
     const santaLaugh = document.getElementById("santaLaugh");
     const santaEl = document.getElementById("santaEl");
-    let musicStarted = false;
     let audioUnlocked = false;
     let isHoPlaying = false;
-    let hoTimer = null;
 
     bgMusic.volume = 0.5;
 
-    function startBackgroundMusic() {
-      if (musicStarted) return;
-      bgMusic.play().then(() => {
-        musicStarted = true;
-      }).catch(() => {});
-    }
-
     function unlockAudio() {
-      if (!audioUnlocked) {
-        audioUnlocked = true;
-        santaLaugh.load();
-      }
-      startBackgroundMusic();
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      bgMusic.play().catch(() => {});
+
+      // Silently prime santaLaugh on first tap so future automatic triggers play cleanly on mobile
+      santaLaugh.muted = true;
+      santaLaugh.play().then(() => {
+        santaLaugh.pause();
+        santaLaugh.currentTime = 0;
+        santaLaugh.muted = false;
+      }).catch(() => {
+        santaLaugh.muted = false;
+      });
     }
 
-    // Try immediately as soon as the page opens (and fallback to first tap if browser blocks autoplay)
-    startBackgroundMusic();
-    window.addEventListener("load", startBackgroundMusic);
-    document.addEventListener("pointerdown", unlockAudio);
+    // Try immediately on load + guarantee unlock on first tap anywhere
+    bgMusic.play().catch(() => {});
+    window.addEventListener("load", () => bgMusic.play().catch(() => {}));
+    document.addEventListener("pointerdown", unlockAudio, { once: true });
 
     function playCenterHoHoHo() {
       if (isHoPlaying) return;
@@ -703,38 +748,37 @@
       document.body.appendChild(bubble);
       setTimeout(() => bubble.remove(), 1600);
 
-      const unlock = () => { isHoPlaying = false; };
       santaLaugh.currentTime = 0;
       santaLaugh.volume = 0.9;
-      santaLaugh.onended = unlock;
-
       santaLaugh.play().catch(() => {
-        if (audioUnlocked && "speechSynthesis" in window) {
+        if ("speechSynthesis" in window) {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance("Ho ho ho! Merry Christmas!");
           utter.pitch = 0.55;
           utter.rate = 0.9;
-          utter.onend = unlock;
           window.speechSynthesis.speak(utter);
-        } else {
-          unlock();
         }
       });
 
-      setTimeout(unlock, 3500);
       spawnBurst(x, y, 42);
+      setTimeout(() => { isHoPlaying = false; }, 5000);
     }
 
-    // Play Ho Ho Ho once per loop right when Santa glides into center (~38% of 18s = 6840ms)
-    const HO_CENTER_MS = 6840;
+    // Trigger Ho Ho Ho reliably once per pass as Santa crosses the center of the screen
+    let firedThisPass = false;
+    setInterval(() => {
+      const rect = santaEl.getBoundingClientRect();
+      const center = window.innerWidth / 2;
+      const santaCenter = rect.left + rect.width / 2;
+      const op = parseFloat(getComputedStyle(santaEl).opacity);
 
-    function scheduleCenterHoHoHo() {
-      if (hoTimer) clearTimeout(hoTimer);
-      hoTimer = setTimeout(playCenterHoHoHo, HO_CENTER_MS);
-    }
-
-    scheduleCenterHoHoHo();
-    santaEl.addEventListener("animationiteration", scheduleCenterHoHoHo);
+      if (op > 0.5 && Math.abs(santaCenter - center) < 42 && !firedThisPass) {
+        firedThisPass = true;
+        playCenterHoHoHo();
+      } else if (rect.right < 0 || rect.left > window.innerWidth || op < 0.1) {
+        firedThisPass = false;
+      }
+    }, 150);
 
     // ---------- 3. Chimney Smoke ----------
     setInterval(() => {
@@ -747,10 +791,9 @@
       const puff2 = document.createElement("div");
       puff2.className = "smoke-puff";
       puff2.style.left = "71.5%";
-      puff2.style.bottom = "120px";
       document.body.appendChild(puff2);
       setTimeout(() => puff2.remove(), 4400);
-    }, 1050);
+    }, 1100);
 
     // ---------- 4. Canvas: Stars, Shooting Stars, Bokeh Snow & Sleigh Stardust ----------
     const canvas = document.getElementById("fxCanvas");
@@ -762,7 +805,8 @@
       H = canvas.height = window.innerHeight;
     });
 
-    const stars = Array.from({ length: 105 }, () => ({
+    const isMobile = W < 600;
+    const stars = Array.from({ length: isMobile ? 65 : 105 }, () => ({
       x: Math.random() * W,
       y: Math.random() * (H * 0.72),
       r: Math.random() * 1.65 + 0.35,
@@ -770,13 +814,13 @@
       s: Math.random() * 0.03 + 0.008
     }));
 
-    const flakes = Array.from({ length: 90 }, (_, i) => {
+    const flakes = Array.from({ length: isMobile ? 55 : 90 }, (_, i) => {
       const layer = i % 3;
       return {
         x: Math.random() * W,
         y: Math.random() * H,
-        r: layer === 2 ? Math.random() * 4 + 2.8 : layer === 1 ? Math.random() * 2 + 1.4 : Math.random() * 1.1 + 0.6,
-        vy: layer === 2 ? Math.random() * 1.5 + 0.95 : layer === 1 ? Math.random() * 0.9 + 0.5 : Math.random() * 0.45 + 0.2,
+        r: layer === 2 ? Math.random() * 3.6 + 2.4 : layer === 1 ? Math.random() * 2 + 1.3 : Math.random() * 1.1 + 0.6,
+        vy: layer === 2 ? Math.random() * 1.4 + 0.9 : layer === 1 ? Math.random() * 0.9 + 0.5 : Math.random() * 0.45 + 0.2,
         vx: Math.random() * 0.6 - 0.3,
         alpha: layer === 2 ? 0.52 : layer === 1 ? 0.85 : 0.45
       };
@@ -801,7 +845,7 @@
     function spawnBurst(x, y, count = 16) {
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 4.8 + 1.2;
+        const speed = Math.random() * 4.5 + 1.2;
         particles.push({
           x, y,
           vx: Math.cos(angle) * speed,
@@ -819,7 +863,7 @@
         vx: (Math.random() - 0.5) * 1.4,
         vy: (Math.random() - 0.5) * 1.4 + 0.2,
         life: 0.95,
-        size: Math.random() * (goldOnly ? 3.8 : 3.2) + 1.2,
+        size: Math.random() * (goldOnly ? 3.5 : 3) + 1.2,
         color: goldOnly ? (Math.random() > 0.32 ? "#fef08a" : "#ffffff") : burstColors[Math.floor(Math.random() * burstColors.length)]
       });
     }
@@ -830,7 +874,7 @@
     });
     document.addEventListener("pointermove", (e) => {
       if (e.target.closest(".modal")) return;
-      if (Math.random() < 0.55) spawnTrail(e.clientX, e.clientY, false);
+      if (Math.random() < 0.5) spawnTrail(e.clientX, e.clientY, false);
     });
 
     function animate() {
@@ -839,8 +883,8 @@
       const rect = santaEl.getBoundingClientRect();
       const op = parseFloat(getComputedStyle(santaEl).opacity);
       if (op > 0.2 && rect.width > 30) {
-        if (Math.random() < 0.9) spawnTrail(rect.left + rect.width * 0.22, rect.top + rect.height * 0.72, true);
-        if (Math.random() < 0.45) spawnTrail(rect.left + rect.width * 0.82, rect.top + rect.height * 0.32, true);
+        if (Math.random() < 0.85) spawnTrail(rect.left + rect.width * 0.22, rect.top + rect.height * 0.72, true);
+        if (Math.random() < 0.4) spawnTrail(rect.left + rect.width * 0.82, rect.top + rect.height * 0.32, true);
       }
 
       for (const st of stars) {
