@@ -90,7 +90,7 @@
       z-index: 3;
     }
 
-    /* True 3D Perspective Stage for Santa (kept cleanly in upper sky!) */
+    /* True 3D Perspective Stage for Santa (upper sky, non-clickable) */
     .santa-stage-3d {
       position: fixed;
       inset: 0;
@@ -107,8 +107,7 @@
       left: 50%;
       margin-left: -180px;
       margin-top: -48px;
-      pointer-events: auto;
-      cursor: pointer;
+      pointer-events: none;
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 20px rgba(254, 240, 138, 0.58));
       transform-style: preserve-3d;
       will-change: transform, opacity;
@@ -251,7 +250,7 @@
     .fairy-dot { animation: twinkleDot 2.1s ease-in-out infinite alternate; }
     @keyframes twinkleDot { 0% { opacity: 0.35; } 100% { opacity: 1; } }
 
-    /* Main Stage (pushed slightly down so upper sky is reserved for Santa) */
+    /* Main Stage */
     .stage {
       position: relative;
       z-index: 10;
@@ -451,7 +450,7 @@
 
   <!-- True 3D Perspective Container for Santa (strictly in upper sky) -->
   <div class="santa-stage-3d">
-    <div class="santa-track" id="santaEl" title="Tap Santa for a Ho Ho Ho!">
+    <div class="santa-track" id="santaEl">
       <svg width="360" height="96" viewBox="0 0 360 96" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="sleighRed" x1="0" y1="0" x2="0" y2="1">
@@ -619,7 +618,7 @@
     </div>
   </main>
 
-  <div class="hint-bar">Tap anywhere on the screen for Christmas magic ✨ • Tap Santa for Ho Ho Ho! 🎅</div>
+  <div class="hint-bar">Tap anywhere on the screen for Christmas magic ✨</div>
 
   <!-- Personalize Modal -->
   <div class="modal-backdrop" id="shareModal">
@@ -654,7 +653,7 @@
     if (paramMsg) document.getElementById("giftMsg").textContent = paramMsg;
     document.getElementById("giftFrom").textContent = `— From ${paramFrom}`;
 
-    // ---------- 2. Auto-Looping Background Song & Non-Overlapping "Ho Ho Ho!" ----------
+    // ---------- 2. Auto-Start Background Song & Center-Only "Ho Ho Ho!" ----------
     const bgMusic = document.getElementById("bgMusic");
     const santaLaugh = document.getElementById("santaLaugh");
     const santaEl = document.getElementById("santaEl");
@@ -680,18 +679,21 @@
       startBackgroundMusic();
     }
 
+    // Try immediately as soon as the page opens (and fallback to first tap if browser blocks autoplay)
+    startBackgroundMusic();
     window.addEventListener("load", startBackgroundMusic);
     document.addEventListener("pointerdown", unlockAudio);
 
-    function playHoHoHo(clientX, clientY) {
+    function playCenterHoHoHo() {
       if (isHoPlaying) return;
       isHoPlaying = true;
 
       santaEl.classList.add("boost");
       setTimeout(() => santaEl.classList.remove("boost"), 1100);
 
-      const x = clientX ?? window.innerWidth / 2;
-      const y = clientY ?? window.innerHeight * 0.16;
+      const rect = santaEl.getBoundingClientRect();
+      const x = rect.left + rect.width / 2 || window.innerWidth / 2;
+      const y = rect.top + rect.height / 2 || window.innerHeight * 0.16;
 
       const bubble = document.createElement("div");
       bubble.className = "ho-bubble";
@@ -723,24 +725,16 @@
       spawnBurst(x, y, 42);
     }
 
-    santaEl.addEventListener("click", (e) => {
-      e.stopPropagation();
-      unlockAudio();
-      playHoHoHo(e.clientX, e.clientY);
-    });
+    // Play Ho Ho Ho once per loop right when Santa glides into center (~38% of 18s = 6840ms)
+    const HO_CENTER_MS = 6840;
 
-    const HO_DELAY_MS = 13800;
-
-    function scheduleAutoHoHoHo() {
+    function scheduleCenterHoHoHo() {
       if (hoTimer) clearTimeout(hoTimer);
-      hoTimer = setTimeout(() => {
-        const rect = santaEl.getBoundingClientRect();
-        playHoHoHo(rect.left + rect.width / 2, rect.top + rect.height / 2);
-      }, HO_DELAY_MS);
+      hoTimer = setTimeout(playCenterHoHoHo, HO_CENTER_MS);
     }
 
-    scheduleAutoHoHoHo();
-    santaEl.addEventListener("animationiteration", scheduleAutoHoHoHo);
+    scheduleCenterHoHoHo();
+    santaEl.addEventListener("animationiteration", scheduleCenterHoHoHo);
 
     // ---------- 3. Chimney Smoke ----------
     setInterval(() => {
