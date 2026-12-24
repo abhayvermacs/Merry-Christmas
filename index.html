@@ -109,42 +109,34 @@
     }
 
     @keyframes santaSwirl3D {
-      /* Far away near the moon */
       0% {
         opacity: 0;
         transform: translate(32vw, -30vh) scale(0.16) rotate(-14deg);
       }
-      /* Starts coming toward you */
       12% {
         opacity: 1;
         transform: translate(18vw, -22vh) scale(0.38) rotate(-8deg);
       }
-      /* Swoops close into center */
       28% {
         opacity: 1;
         transform: translate(0vw, -6vh) scale(0.95) rotate(6deg);
       }
-      /* Swirls right & dips down */
       42% {
         opacity: 1;
         transform: translate(28vw, 12vh) scale(0.75) rotate(14deg) scaleX(-1);
       }
-      /* Swirls up & left across the screen */
       58% {
         opacity: 1;
         transform: translate(-26vw, -16vh) scale(0.88) rotate(-10deg) scaleX(-1);
       }
-      /* Comes straight toward you (closest point!) */
       74% {
         opacity: 1;
         transform: translate(0vw, 0vh) scale(1.22) rotate(0deg) scaleX(1);
       }
-      /* Begins flying far away into the distance (triggers Ho Ho Ho!) */
       88% {
         opacity: 0.9;
         transform: translate(36vw, -26vh) scale(0.34) rotate(-16deg) scaleX(1);
       }
-      /* Disappears into the starry sky before repeating */
       100% {
         opacity: 0;
         transform: translate(44vw, -36vh) scale(0.08) rotate(-20deg) scaleX(1);
@@ -696,18 +688,19 @@
     if (paramMsg) document.getElementById("giftMsg").textContent = paramMsg;
     if (paramFrom) document.getElementById("giftFrom").textContent = `— From ${paramFrom}`;
 
-    // ---------- 2. Real Song & Automatic + Tap "Ho Ho Ho!" ----------
+    // ---------- 2. Real Song & Non-Overlapping "Ho Ho Ho!" ----------
     const bgMusic = document.getElementById("bgMusic");
     const santaLaugh = document.getElementById("santaLaugh");
     const musicBtn = document.getElementById("musicBtn");
     const santaEl = document.getElementById("santaEl");
     let isPlaying = false;
     let audioUnlocked = false;
+    let isHoPlaying = false;
+    let hoTimer = null;
 
     function unlockAudio() {
       if (audioUnlocked) return;
       audioUnlocked = true;
-      // Silently prime santaLaugh so future automatic triggers play cleanly on mobile
       santaLaugh.load();
     }
     document.addEventListener("pointerdown", unlockAudio, { once: true });
@@ -731,6 +724,10 @@
     });
 
     function playHoHoHo(clientX, clientY) {
+      // Prevent overlapping or rapid re-triggering
+      if (isHoPlaying) return;
+      isHoPlaying = true;
+
       santaEl.classList.add("boost");
       setTimeout(() => santaEl.classList.remove("boost"), 1100);
 
@@ -745,17 +742,26 @@
       document.body.appendChild(bubble);
       setTimeout(() => bubble.remove(), 1600);
 
+      const unlock = () => { isHoPlaying = false; };
       santaLaugh.currentTime = 0;
-      santaLaugh.volume = 0.95;
+      santaLaugh.volume = 0.9;
+      santaLaugh.onended = unlock;
+
       santaLaugh.play().catch(() => {
         if (audioUnlocked && "speechSynthesis" in window) {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance("Ho ho ho! Merry Christmas!");
           utter.pitch = 0.55;
           utter.rate = 0.9;
+          utter.onend = unlock;
           window.speechSynthesis.speak(utter);
+        } else {
+          unlock();
         }
       });
+
+      // Safety unlock in case the audio file fails silently
+      setTimeout(unlock, 3500);
       spawnBurst(x, y, 42);
     }
 
@@ -765,16 +771,17 @@
       playHoHoHo(e.clientX, e.clientY);
     });
 
-    // Trigger Ho Ho Ho automatically right after Santa comes closest (74% of 16s = ~11.8s) and starts flying away
-    const CYCLE_MS = 16000;
-    const HO_DELAY_MS = 12200; // ~76% into each flight loop
+    // Trigger Ho Ho Ho once per loop, clearing any old timer first
+    const HO_DELAY_MS = 12200;
 
     function scheduleAutoHoHoHo() {
-      setTimeout(() => {
+      if (hoTimer) clearTimeout(hoTimer);
+      hoTimer = setTimeout(() => {
         const rect = santaEl.getBoundingClientRect();
         playHoHoHo(rect.left + rect.width / 2, rect.top + rect.height / 2);
       }, HO_DELAY_MS);
     }
+
     scheduleAutoHoHoHo();
     santaEl.addEventListener("animationiteration", scheduleAutoHoHoHo);
 
@@ -878,7 +885,6 @@
     function animate() {
       ctx.clearRect(0, 0, W, H);
 
-      // Continuous golden stardust ribbon following Santa's 3D swirl
       const rect = santaEl.getBoundingClientRect();
       const op = parseFloat(getComputedStyle(santaEl).opacity);
       if (op > 0.2 && rect.width > 30) {
